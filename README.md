@@ -60,3 +60,12 @@ The shared asset could become a catalog of editable NPC behavior packs, game-spe
 ## Contrôle d’adoption · Adoption check · Comprobación de adopción
 
 [Français : essayer un cas concret](examples/adoption-check.md) · [English: try a concrete case](examples/adoption-check.md) · [Español: pruebe un caso concreto](examples/adoption-check.md).
+
+
+## Mise à jour / Update / Actualización
+
+Le garde de décision refuse les seuils non finis avant d’autoriser une action.
+
+Reject nonfinite thresholds before approving a decision.
+
+Rechazar umbrales no finitos antes de aprobar una decisión.
