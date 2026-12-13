@@ -15,6 +15,9 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 func _initialize() -> void:
+	var finite_gate: Array[Dictionary] = [{"id": "test"}]
+	var finite_payload: Dictionary = {"model": "fixture", "answers": {"action": {"type": "choice", "confidence": 1.0, "choice": "action0", "probabilities": {"action0": 1.0}}}}
+	check(not Adapter.parse_decision(finite_payload, finite_gate, "fixture", NAN).ok, "NaN threshold passed")
 	var runtime := Runtime.new()
 	var before: Dictionary = runtime.state.duplicate(true)
 	check(not runtime.apply("ada", "sell:bo", -1).ok, "stale revision accepted")

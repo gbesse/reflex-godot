@@ -59,8 +59,8 @@ static func parse_decision(payload: Variant, available: Array[Dictionary], model
 	if not answer is Dictionary or answer.get("type") != "choice" or not answer.get("probabilities") is Dictionary:
 		return {"ok": false, "error": "Missing choice probabilities."}
 	var confidence: Variant = answer.get("confidence")
-	if not (confidence is float or confidence is int) or not is_finite(float(confidence)) or float(confidence) < 0.0 or float(confidence) > 1.0 or threshold < 0.0 or threshold > 1.0:
-		return {"ok": false, "error": "Invalid confidence or threshold."}
+	if not (confidence is float or confidence is int) or not is_finite(float(confidence)) or float(confidence) < 0.0 or float(confidence) > 1.0 or not is_finite(threshold) or threshold < 0.0 or threshold > 1.0:
+		return {"ok": false, "error": "Confiance ou seuil invalide / Invalid confidence or threshold / Confianza o umbral no válido"}
 	var probabilities: Dictionary = answer.probabilities
 	if probabilities.size() != available.size():
 		return {"ok": false, "error": "Choice set mismatch."}
